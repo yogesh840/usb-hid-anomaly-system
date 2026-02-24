@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  labels:
+    app: usb-hid-anomaly-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: usb-hid-anomaly-backend
+  template:
+    metadata:
+      labels:
+        app: usb-hid-anomaly-backend
+    spec:
+      containers:
+      - name: backend
+        image: usb-hid-anomaly-backend:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DATABASE_URL
+          value: "mongodb://mongo:27017/usb-hid-anomaly"
+        - name: NODE_ENV
+          value: "production"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "500m"
+          limits:
+            memory: "512Mi"
+            cpu: "1"
+      imagePullSecrets:
+      - name: regcred

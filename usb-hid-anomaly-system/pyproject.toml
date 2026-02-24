@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "usb-hid-anomaly-system"
+version = "0.1.0"
+description = "A full-stack AI-powered USB HID Behavioral Anomaly Detection and Device Monitoring System"
+authors = ["Your Name <youremail@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+flask = "^2.0"
+numpy = "^1.21"
+pandas = "^1.3"
+scikit-learn = "^0.24"
+tensorflow = "^2.6"
+requests = "^2.26"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./infra/docker
+      dockerfile: Dockerfile.backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/anomaly_detection
+
+  frontend:
+    build:
+      context: ./infra/docker
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
+  agent:
+    build:
+      context: ./infra/docker
+      dockerfile: Dockerfile.agent
+    devices:
+      - "/dev/hidraw0:/dev/hidraw0" # Adjust based on your system's HID device path
+
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

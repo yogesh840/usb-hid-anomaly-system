@@ -1,0 +1,30 @@
+{
+  "name": "usb-hid-anomaly-system-backend",
+  "version": "1.0.0",
+  "description": "Backend service for USB HID Behavioral Anomaly Detection and Device Monitoring System",
+  "main": "src/server.ts",
+  "scripts": {
+    "start": "ts-node src/server.ts",
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "body-parser": "^1.19.0",
+    "cors": "^2.8.5",
+    "mongoose": "^5.10.9",
+    "jsonwebtoken": "^8.5.1"
+  },
+  "devDependencies": {
+    "typescript": "^4.1.2",
+    "ts-node": "^9.1.1",
+    "jest": "^26.6.3",
+    "@types/jest": "^26.0.24",
+    "@types/node": "^14.14.31",
+    "@types/express": "^4.17.11"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "license": "MIT"
+}

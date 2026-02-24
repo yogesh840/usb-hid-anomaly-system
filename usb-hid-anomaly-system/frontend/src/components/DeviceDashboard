@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from 'react';
+import { fetchDevices } from '../services/api';
+
+const DeviceDashboard = () => {
+    const [devices, setDevices] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const loadDevices = async () => {
+            try {
+                const deviceData = await fetchDevices();
+                setDevices(deviceData);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadDevices();
+    }, []);
+
+    if (loading) {
+        return <div>Loading devices...</div>;
+    }
+
+    if (error) {
+        return <div>Error loading devices: {error}</div>;
+    }
+
+    return (
+        <div>
+            <h1>Device Dashboard</h1>
+            <ul>
+                {devices.map(device => (
+                    <li key={device.device_id}>
+                        <h2>{device.device_name}</h2>
+                        <p>Vendor ID: {device.vendor_id}</p>
+                        <p>Status: {device.connection_status}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
+
+export default DeviceDashboard;
